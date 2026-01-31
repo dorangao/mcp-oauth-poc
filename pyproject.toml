@@ -1,0 +1,29 @@
+[project]
+name = "mcp-ollama-oauth-hosted"
+version = "0.1.0"
+description = "Hosted MCP server with built-in OAuth (PKCE) + Ollama Nemotron host client"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn[standard]>=0.27",
+  "jinja2>=3.1",
+  "python-multipart>=0.0.9",
+  "httpx>=0.27",
+  "pyjwt>=2.8",
+  "cryptography>=42.0",
+  "pydantic>=2.6",
+  "mcp[cli]>=1.8.0",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.6.0"]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*", "client*"]
+
+[tool.ruff]
+line-length = 100

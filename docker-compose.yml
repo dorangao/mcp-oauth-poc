@@ -1,0 +1,15 @@
+version: "3.9"
+services:
+  mcp:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      # MCP Server configuration
+      - PUBLIC_BASE_URL=http://localhost:8080
+      # Remote Ollama on NVIDIA DGX Spark
+      # See: https://medium.com/@dorangao/getting-started-with-nvidia-dgx-spark-open-webui-comfyui-setup-guide-ba3eb902f2c3
+      - OLLAMA_BASE_URL=http://192.168.86.201:11434
+      - OLLAMA_MODEL=nemotron-3-nano:30b
+    volumes:
+      - ./data:/app/data

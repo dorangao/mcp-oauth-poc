@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>MCP OAuth Consent</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 40px; max-width: 720px; }
+      .card { border: 1px solid #ddd; border-radius: 12px; padding: 18px; }
+      input, button { padding: 10px; margin-top: 8px; width: 100%; box-sizing: border-box; }
+      .row { display: flex; gap: 12px; }
+      .row > div { flex: 1; }
+      .muted { color: #666; font-size: 14px; }
+      .ok { background: #111; color: white; border: 0; border-radius: 10px; cursor: pointer; }
+      .no { background: #fff; border: 1px solid #ccc; border-radius: 10px; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <h1>Authorize MCP Client</h1>
+    <p class="muted">Demo login + consent for a hosted MCP server.</p>
+
+    <div class="card">
+      <p><b>Client:</b> {{ client_name }}</p>
+      <p><b>Scope requested:</b> {{ scope }}</p>
+
+      <form method="post" action="/authorize">
+        <input type="hidden" name="client_id" value="{{ client_id }}" />
+        <input type="hidden" name="redirect_uri" value="{{ redirect_uri }}" />
+        <input type="hidden" name="scope" value="{{ scope }}" />
+        <input type="hidden" name="state" value="{{ state }}" />
+        <input type="hidden" name="code_challenge" value="{{ code_challenge }}" />
+
+        <div class="row">
+          <div>
+            <label>Username</label>
+            <input name="username" placeholder="demo" required />
+          </div>
+          <div>
+            <label>Password</label>
+            <input name="password" placeholder="demo" type="password" required />
+          </div>
+        </div>
+
+        <p class="muted">Any non-empty credentials work in this demo.</p>
+
+        <div class="row">
+          <div>
+            <button class="ok" type="submit" name="approve" value="yes">Approve</button>
+          </div>
+          <div>
+            <button class="no" type="submit" name="approve" value="no">Deny</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>
